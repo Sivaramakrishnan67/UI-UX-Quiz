@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UI/UX Questions</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <span class="brand">UI/UX Questions</span>
+    <button type="button" class="btn small" id="navBtn">Teacher login</button>
+  </header>
+
+  <main>
+    <section id="startView" class="card narrow">
+      <h1>UI/UX Questions</h1>
+      <p class="muted">Test your UX knowledge with 10 tricky questions.</p>
+      <form id="startForm">
+        <label for="studentName">Your name</label>
+        <input id="studentName" required maxlength="80" autocomplete="name">
+        <label for="batch">Batch</label>
+        <input id="batch" required maxlength="40" placeholder="Example: 2026-A">
+        <p class="msg error" id="startMsg" role="alert"></p>
+        <button class="btn">Start quiz</button>
+      </form>
+    </section>
+
+    <section id="quizView" hidden>
+      <div class="progress-row">
+        <strong id="counter"></strong>
+        <span class="muted" id="doneCount"></span>
+      </div>
+      <progress id="progress" max="10" value="0" aria-label="Answered questions"></progress>
+      <div class="quiz">
+        <nav id="questionList" aria-label="Questions"></nav>
+        <div class="card">
+          <h2 id="questionText"></h2>
+          <label for="answer">Your answer</label>
+          <textarea id="answer" rows="10" maxlength="3000" placeholder="Explain your reasoning. An example helps."></textarea>
+          <div class="row">
+            <button type="button" class="btn" id="prevBtn">Previous</button>
+            <button type="button" class="btn" id="nextBtn">Next</button>
+            <button type="button" class="btn push" id="submitBtn" hidden>Submit Answers</button>
+          </div>
+          <p class="msg" id="quizMsg" role="status"></p>
+          <button type="button" class="btn small" id="downloadBtn" hidden>Download my answers</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="doneView" class="card narrow" hidden>
+      <h2 class="success">Answers submitted</h2>
+      <p>Thank you. Your answers were saved and your teacher can now read them.</p>
+      <button type="button" class="btn" id="restartBtn">Start a new quiz</button>
+    </section>
+
+    <section id="loginView" class="card narrow" hidden>
+      <h2>Teacher login</h2>
+      <form id="loginForm">
+        <label for="email">Email</label>
+        <input id="email" type="email" required autocomplete="username">
+        <label for="password">Password</label>
+        <input id="password" type="password" required autocomplete="current-password">
+        <p class="msg error" id="loginMsg" role="alert"></p>
+        <button class="btn" id="loginBtn">Log in</button>
+      </form>
+    </section>
+
+    <section id="dashView" hidden>
+      <h2>Student submissions</h2>
+      <div class="filters">
+        <input id="search" type="search" placeholder="Search student name" aria-label="Search student name">
+        <select id="batchFilter" aria-label="Filter by batch"></select>
+        <button type="button" class="btn" id="refreshBtn">Refresh</button>
+        <button type="button" class="btn" id="csvBtn">Export CSV</button>
+      </div>
+      <p class="msg" id="dashMsg" role="status"></p>
+      <div id="results"></div>
+    </section>
+  </main>
+
+  <!-- Supabase JS library (free, open source) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
