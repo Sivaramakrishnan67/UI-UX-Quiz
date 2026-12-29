@@ -1,7 +1,7 @@
 // SUPABASE INTEGRATION REQUIRED: paste your project values here (see README.md).
 // Use only the publishable / anon key. NEVER put a secret or service_role key here.
-const SUPABASE_URL = "";
-const SUPABASE_ANON_KEY = "";
+const SUPABASE_URL = "https://evzuxxtjcnfudrzzefmc.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_byb3vV8cwgiYVXvr3asZtw_rNYrt3W7";
 
 const QUESTIONS = [
   "A beautiful app is difficult to use. Is it a good UI design? Why?",
